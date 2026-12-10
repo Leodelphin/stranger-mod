@@ -3,6 +3,7 @@ package ru.neznakomets;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -61,7 +62,7 @@ public final class StrangerSpawning {
             if (!world.getBlockState(spawnPos).isAir()) continue;
             if (!world.getBlockState(spawnPos.below()).isSolid()) continue;
 
-            StrangerEntity stranger = StrangerEntities.STRANGER.create(world);
+            StrangerEntity stranger = StrangerEntities.STRANGER.create(world, EntitySpawnReason.NATURAL);
             if (stranger == null) return;
             stranger.snapTo(x + 0.5, y, z + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F);
             world.addFreshEntity(stranger);
