@@ -132,7 +132,7 @@ public class StrangerEntity extends PathfinderMob {
     }
 
     private boolean isWindow(BlockState state) {
-return state.is(Blocks.GLASS) || state.is(Blocks.GLASS_PANE)
+return state.is(Blocks.GLASS) || state.is(Blocks.GLASS_PANE);
     }
 
     private BlockPos findNearbyWindow() {
