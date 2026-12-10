@@ -66,7 +66,7 @@ public final class StrangerSpawning {
             if (stranger == null) return;
             stranger.snapTo(x + 0.5, y, z + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F);
             world.addFreshEntity(stranger);
-            StrangerMod.LOGGER.info("Незнакомец появился рядом с игроком {}", player.getGameProfile().name()
+            StrangerMod.LOGGER.info("Незнакомец появился рядом с игроком {}", player.getGameProfile().name());
             return;
         }
     }
