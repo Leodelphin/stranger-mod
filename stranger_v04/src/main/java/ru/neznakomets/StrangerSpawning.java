@@ -16,11 +16,11 @@ public final class StrangerSpawning {
     private StrangerSpawning() {}
 
     public static void initialize() {
-        ServerTickEvents.END_WORLD_TICK.register(StrangerSpawning::onWorldTick);
+        ServerTickEvents.END_LEVEL_TICK.register(StrangerSpawning::onWorldTick);
     }
 
     private static void onWorldTick(ServerLevel world) {
-        long time = world.getDayTime();
+        long time = world.getOverworldClockTime();
         long day = Math.floorDiv(time, 24_000L);
         long timeOfDay = Math.floorMod(time, 24_000L);
 
@@ -63,9 +63,9 @@ public final class StrangerSpawning {
 
             StrangerEntity stranger = StrangerEntities.STRANGER.create(world);
             if (stranger == null) return;
-            stranger.moveTo(x + 0.5, y, z + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F);
+            stranger.snapTo(x + 0.5, y, z + 0.5, world.getRandom().nextFloat() * 360.0F, 0.0F);
             world.addFreshEntity(stranger);
-            StrangerMod.LOGGER.info("Незнакомец появился рядом с игроком {}", player.getGameProfile().getName());
+            StrangerMod.LOGGER.info("Незнакомец появился рядом с игроком {}", player.getGameProfile().name()
             return;
         }
     }
