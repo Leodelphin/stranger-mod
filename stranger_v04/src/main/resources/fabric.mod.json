@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "stranger",
+  "version": "${version}",
+  "name": "Незнакомец",
+  "description": "Добавляет таинственного Незнакомца — моба в серой одежде.",
+  "authors": [
+    "Player"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ru.neznakomets.StrangerMod"
+    ],
+    "client": [
+      "ru.neznakomets.StrangerModClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.166.2+26.3"
+  }
+}
