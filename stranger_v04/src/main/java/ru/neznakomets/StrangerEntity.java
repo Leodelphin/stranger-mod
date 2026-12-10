@@ -11,7 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.AbstractGlassBlock;
+
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -132,7 +132,7 @@ public class StrangerEntity extends PathfinderMob {
     }
 
     private boolean isWindow(BlockState state) {
-        return state.getBlock() instanceof AbstractGlassBlock || state.is(Blocks.GLASS_PANE);
+return state.is(Blocks.GLASS) || state.is(Blocks.GLASS_PANE)
     }
 
     private BlockPos findNearbyWindow() {
